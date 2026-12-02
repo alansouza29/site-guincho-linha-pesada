@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111312">
+  <meta name="description" content="Guincho, resgate, manutenção e reparação de discos para caminhões e veículos pesados. Fale com nossa equipe e solicite um orçamento pelo WhatsApp.">
+  <meta name="robots" content="index, follow">
+  <title>Guincho e Manutenção de Linha Pesada | NOME DA EMPRESA</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111312;
+      --ink-soft: #191c1a;
+      --surface: #f3f3ef;
+      --white: #fff;
+      --muted: #a4aaa5;
+      --yellow: #f6c91b;
+      --yellow-dark: #dfb300;
+      --line: rgba(255,255,255,.13);
+      --font-body: "DM Sans", Arial, sans-serif;
+      --font-display: "Barlow Condensed", Impact, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--surface);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--yellow); font-size: 11px; font-weight: 700;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 23px; height: 2px; background: currentColor; }
+    .display {
+      margin: 0; font-family: var(--font-display); font-weight: 800;
+      line-height: .91; letter-spacing: -.025em; text-transform: uppercase;
+    }
+    .button {
+      min-height: 52px; padding: 0 22px; display: inline-flex;
+      align-items: center; justify-content: center; gap: 11px;
+      border: 0; border-radius: 3px; background: var(--yellow);
+      color: var(--ink); font-size: 12px; font-weight: 700;
+      letter-spacing: .055em; text-transform: uppercase;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .button:hover { background: #ffda3d; transform: translateY(-2px); }
+    .button svg { width: 17px; height: 17px; flex: none; }
+    .button--outline { color: var(--white); background: transparent; border: 1px solid rgba(255,255,255,.42); }
+    .button--outline:hover { background: var(--white); color: var(--ink); }
+
+    .topline {
+      min-height: 34px; display: flex; align-items: center;
+      background: var(--yellow); color: var(--ink);
+      font-size: 10px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase;
+    }
+    .topline .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .topline-right { display: inline-flex; align-items: center; gap: 8px; }
+    .topline svg { width: 13px; height: 13px; }
+
+    .header {
+      position: absolute; z-index: 5; top: 34px; left: 0; right: 0;
+      color: var(--white); border-bottom: 1px solid rgba(255,255,255,.16);
+    }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 215px; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border: 1px solid var(--yellow); color: var(--yellow);
+    }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand-copy { display: grid; gap: 3px; }
+    .brand-name { font-family: var(--font-display); font-weight: 800; font-size: 18px; letter-spacing: .055em; line-height: 1; }
+    .brand-tag { color: #b7bbb7; font-size: 8px; font-weight: 700; letter-spacing: .17em; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { color: #e2e4e0; font-size: 11px; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav .button { min-height: 43px; padding-inline: 16px; }
+    .nav-toggle { display: none; width: 42px; height: 42px; color: white; background: transparent; border: 1px solid var(--line); cursor: pointer; }
+    .nav-toggle svg { width: 21px; height: 21px; }
+
+    .hero {
+      position: relative; min-height: 690px; display: flex; align-items: center;
+      overflow: hidden; color: var(--white); background: #121514;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(90deg, rgba(12,14,13,.95) 0%, rgba(12,14,13,.78) 44%, rgba(12,14,13,.18) 100%), linear-gradient(0deg, rgba(12,14,13,.38), transparent 48%), url("https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=2000&q=85");
+      background-position: center, center, center 56%;
+      background-size: cover;
+      transform: scale(1.015);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(0deg, transparent 0, transparent 79px, rgba(255,255,255,.035) 80px);
+      mask-image: linear-gradient(to right, #000, transparent 78%);
+    }
+    .hero-content { position: relative; z-index: 1; width: 100%; padding-top: 112px; }
+    .hero-copy { max-width: 670px; }
+    .hero h1 { margin-top: 23px; font-size: clamp(56px, 8vw, 100px); }
+    .hero h1 span { color: var(--yellow); }
+    .hero-description { max-width: 480px; margin: 23px 0 29px; color: #d3d5d2; font-size: 15px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 40px; color: #c4c8c3; font-size: 10px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+    .hero-note::before { content: ""; width: 7px; height: 7px; background: var(--yellow); border-radius: 50%; box-shadow: 0 0 0 5px rgba(246,201,27,.13); }
+    .hero-index { position: absolute; right: 0; bottom: 40px; color: rgba(255,255,255,.64); font-family: var(--font-display); font-size: 15px; letter-spacing: .12em; }
+
+    .proof-strip { background: var(--yellow); }
+    .proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .proof-item { min-height: 92px; display: flex; align-items: center; gap: 14px; padding: 17px 23px; border-right: 1px solid rgba(17,19,18,.17); }
+    .proof-item:first-child { padding-left: 0; }
+    .proof-item:last-child { border: 0; }
+    .proof-item svg { width: 25px; height: 25px; flex: none; }
+    .proof-item strong { display: block; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+    .proof-item span { display: block; margin-top: 4px; font-size: 10px; opacity: .73; }
+
+    .section { padding: 105px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 39px; }
+    .section-head h2 { margin-top: 16px; font-size: clamp(44px, 5vw, 65px); }
+    .section-intro { max-width: 365px; margin: 0 0 5px; color: #656b66; font-size: 13px; line-height: 1.8; }
+    .services { background: var(--surface); }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .service-card {
+      position: relative; min-height: 223px; padding: 27px 26px 25px;
+      overflow: hidden; background: var(--white); border: 1px solid #e3e4df;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(22,25,22,.08); }
+    .service-card::after {
+      content: ""; position: absolute; right: -25px; bottom: -34px; width: 115px; height: 115px;
+      border: 1px solid rgba(17,19,18,.07); transform: rotate(45deg);
+    }
+    .service-icon { width: 40px; height: 40px; display: grid; place-items: center; color: var(--ink); background: var(--yellow); }
+    .service-icon svg { width: 22px; height: 22px; }
+    .service-card h3 { margin: 21px 0 8px; font-family: var(--font-display); font-size: 24px; font-weight: 700; line-height: 1; text-transform: uppercase; }
+    .service-card p { max-width: 300px; margin: 0; color: #6a706b; font-size: 12px; line-height: 1.7; }
+    .service-number { position: absolute; top: 28px; right: 25px; color: #b4b8b2; font-family: var(--font-display); font-size: 15px; }
+
+    .about { padding: 0; color: var(--white); background: var(--ink); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 550px; }
+    .about-visual { position: relative; min-height: 500px; overflow: hidden; background: #292d29; }
+    .about-visual img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; filter: saturate(.72); }
+    .about-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,12,11,.62), transparent 55%); }
+    .photo-caption { position: absolute; z-index: 1; left: 28px; bottom: 26px; display: flex; align-items: center; gap: 10px; color: white; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .photo-caption::before { content: ""; width: 22px; height: 2px; background: var(--yellow); }
+    .about-copy { align-self: center; padding: 78px clamp(35px, 7vw, 95px); }
+    .about-copy h2 { margin-top: 17px; font-size: clamp(44px, 5.3vw, 68px); }
+    .about-copy > p { margin: 22px 0 27px; color: #b7bcb7; font-size: 13px; line-height: 1.9; }
+    .about-points { display: grid; gap: 14px; margin: 0 0 30px; padding: 0; list-style: none; }
+    .about-points li { display: flex; align-items: center; gap: 11px; color: #e5e7e4; font-size: 12px; }
+    .about-points svg { width: 16px; height: 16px; color: var(--yellow); flex: none; }
+
+    .process { background: #e8e9e4; }
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #cfd1ca; }
+    .process-step { position: relative; padding: 28px 30px 0 0; }
+    .process-step + .process-step { padding-left: 30px; border-left: 1px solid #cfd1ca; }
+    .step-number { color: var(--yellow-dark); font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+    .process-step h3 { margin: 18px 0 9px; font-family: var(--font-display); font-size: 27px; text-transform: uppercase; }
+    .process-step p { max-width: 310px; margin: 0; color: #686e68; font-size: 12px; line-height: 1.8; }
+
+    .contact { position: relative; overflow: hidden; color: var(--white); background: var(--ink-soft); }
+    .contact::before { content: ""; position: absolute; top: -150px; right: -80px; width: 470px; height: 470px; border: 1px solid rgba(255,255,255,.055); transform: rotate(45deg); }
+    .contact::after { content: ""; position: absolute; top: -115px; right: -45px; width: 400px; height: 400px; border: 1px solid rgba(255,255,255,.055); transform: rotate(45deg); }
+    .contact-grid { position: relative; z-index: 1; display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: start; }
+    .contact-copy h2 { margin-top: 17px; font-size: clamp(47px, 6vw, 75px); }
+    .contact-copy > p { max-width: 390px; margin: 21px 0 29px; color: #b8bdb8; font-size: 13px; line-height: 1.85; }
+    .contact-detail { display: flex; align-items: center; gap: 13px; margin-top: 18px; }
+    .contact-detail-icon { width: 38px; height: 38px; display: grid; place-items: center; color: var(--yellow); border: 1px solid var(--line); }
+    .contact-detail-icon svg { width: 18px; height: 18px; }
+    .contact-detail small { display: block; margin-bottom: 4px; color: #929992; font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .contact-detail strong { color: #fff; font-size: 12px; font-weight: 600; }
+    .quote-form { padding: 30px; color: var(--ink); background: var(--white); }
+    .form-heading { margin: 0 0 21px; font-family: var(--font-display); font-size: 29px; text-transform: uppercase; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: grid; gap: 7px; margin-bottom: 15px; }
+    .field label { color: #565c57; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+    .field input, .field select, .field textarea {
+      width: 100%; min-height: 45px; padding: 11px 12px; color: #222622;
+      background: #f5f6f2; border: 1px solid #e1e3dc; border-radius: 2px; outline: none;
+      font-size: 12px; transition: border-color .2s;
+    }
+    .field textarea { min-height: 80px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--yellow-dark); }
+    .quote-form .button { width: 100%; cursor: pointer; }
+    .form-privacy { margin: 11px 0 0; color: #808680; font-size: 10px; text-align: center; }
+
+    .footer { padding: 29px 0; color: #a9aea9; background: #0c0e0d; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer .brand-name { color: white; }
+    .footer-copy { font-size: 10px; }
+    .footer-links { display: flex; gap: 19px; font-size: 10px; }
+    .footer-links a:hover { color: var(--yellow); }
+    .whatsapp-float {
+      position: fixed; z-index: 8; right: 22px; bottom: 22px; width: 56px; height: 56px;
+      display: grid; place-items: center; color: white; background: #20c76a; border-radius: 50%;
+      box-shadow: 0 7px 24px rgba(0,0,0,.24); transition: transform .2s ease;
+    }
+    .whatsapp-float:hover { transform: translateY(-3px) scale(1.04); }
+    .whatsapp-float svg { width: 27px; height: 27px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 19px; }
+      .nav .button { display: none; }
+      .hero { min-height: 650px; }
+      .proof-item { padding-inline: 15px; }
+      .about-copy { padding-inline: 42px; }
+      .contact-grid { gap: 38px; }
+    }
+    @media (max-width: 700px) {
+      html { scroll-padding-top: 70px; }
+      .wrap { width: min(100% - 36px, 540px); }
+      .topline { min-height: 31px; font-size: 8px; }
+      .topline .wrap { justify-content: center; }
+      .topline-right { display: none; }
+      .header { top: 31px; }
+      .nav { min-height: 70px; }
+      .brand { min-width: 0; }
+      .brand-mark { width: 37px; height: 37px; }
+      .brand-name { font-size: 16px; }
+      .nav-toggle { display: grid; place-items: center; }
+      .nav-links {
+        position: absolute; top: 70px; left: 0; right: 0; display: none; gap: 0;
+        padding: 9px 18px 16px; background: #141715; border-bottom: 1px solid var(--line);
+      }
+      .nav-links.is-open { display: grid; }
+      .nav-links a { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+      .nav-links a:last-child { border-bottom: 0; }
+      .hero { min-height: 660px; align-items: center; }
+      .hero-bg {
+        background-image: linear-gradient(90deg, rgba(12,14,13,.88), rgba(12,14,13,.47)), linear-gradient(0deg, rgba(12,14,13,.4), transparent 55%), url("https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1100&q=78");
+        background-position: center, center, 59% center;
+      }
+      .hero-content { padding-top: 91px; }
+      .hero h1 { margin-top: 19px; font-size: clamp(57px, 14vw, 79px); }
+      .hero-description { max-width: 420px; margin: 19px 0 24px; font-size: 13px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; max-width: 310px; }
+      .hero-actions .button { width: 100%; }
+      .hero-note { margin-top: 28px; font-size: 9px; }
+      .hero-index { display: none; }
+      .proof-grid { grid-template-columns: 1fr 1fr; }
+      .proof-item { min-height: 76px; padding: 12px 10px; border-bottom: 1px solid rgba(17,19,18,.17); }
+      .proof-item:first-child { padding-left: 10px; }
+      .proof-item:nth-child(2) { border-right: 0; }
+      .proof-item:nth-child(3), .proof-item:nth-child(4) { border-bottom: 0; }
+      .proof-item svg { width: 21px; height: 21px; }
+      .proof-item strong { font-size: 9px; }
+      .proof-item span { font-size: 9px; }
+      .section { padding: 73px 0; }
+      .section-head { display: block; margin-bottom: 28px; }
+      .section-head h2 { margin-top: 13px; font-size: 51px; }
+      .section-intro { margin-top: 14px; font-size: 12px; }
+      .service-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .service-card { min-height: 206px; padding: 20px 17px; }
+      .service-icon { width: 36px; height: 36px; }
+      .service-card h3 { margin-top: 18px; font-size: 21px; }
+      .service-card p { font-size: 11px; }
+      .service-number { top: 20px; right: 15px; font-size: 13px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-visual { min-height: 310px; }
+      .about-copy { padding: 55px 25px 62px; }
+      .about-copy h2 { font-size: 54px; }
+      .about-copy > p { font-size: 12px; }
+      .process-grid { grid-template-columns: 1fr; }
+      .process-step, .process-step + .process-step { padding: 23px 0; border-left: 0; border-bottom: 1px solid #cfd1ca; }
+      .process-step:last-child { border-bottom: 0; }
+      .process-step h3 { margin: 11px 0 6px; font-size: 24px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 34px; }
+      .contact-copy h2 { font-size: 57px; }
+      .contact-copy > p { margin: 17px 0 22px; }
+      .quote-form { padding: 23px 18px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 18px; }
+      .footer-links { flex-wrap: wrap; }
+      .whatsapp-float { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+    }
+    @media (max-width: 370px) {
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 185px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutomotiveBusiness",
+    "name": "NOME DA EMPRESA",
+    "description": "Guincho, resgate, manutenção e reparação de discos para caminhões e veículos pesados.",
+    "telephone": "+55 11 94557-3377",
+    "areaServed": "Brasil",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "INSIRA O ENDEREÇO DA EMPRESA",
+      "addressLocality": "INSIRA A CIDADE",
+      "addressRegion": "INSIRA O ESTADO",
+      "addressCountry": "BR"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="topline">
+    <div class="wrap">
+      <span>Especialistas em guincho e manutenção de linha pesada</span>
+      <a class="topline-right whatsapp-link" href="https://wa.me/5511945573377" target="_blank" rel="noopener noreferrer" aria-label="Fale pelo WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.8 8.4c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4 0 .7.5.8 1.2 1.5 2 2 .3.2.5.2.7 0l.7-.8c.2-.2.4-.3.7-.2l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.2-.8 1.7-.5.5-1.2.7-2 .5-1-.2-2.2-.7-3.6-2-1.7-1.5-2.7-3.3-3-4.3-.3-1 .1-1.7.5-2.1Z"/></svg>
+        <span>+55 11 94557-3377</span>
+      </a>
+    </div>
+  </div>
+  <header class="header">
+    <nav class="nav wrap" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="NOME DA EMPRESA — início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 21h14l4-8h5l4 5v7h-3"/><path d="M3 21v4h4m4 0h8M3 11h13l2 4H8l-3 3"/><circle cx="10" cy="25" r="2.5"/><circle cx="24" cy="25" r="2.5"/></svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">NOME DA EMPRESA</span>
+          <span class="brand-tag">GUINCHO · LINHA PESADA</span>
+        </span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#servicos">Serviços</a>
+        <a href="#empresa">A empresa</a>
+        <a href="#processo">Como funciona</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <a class="button whatsapp-link" href="https://wa.me/5511945573377" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.8 8.4c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4 0 .7.5.8 1.2 1.5 2 2 .3.2.5.2.7 0l.7-.8c.2-.2.4-.3.7-.2l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.2-.8 1.7-.5.5-1.2.7-2 .5-1-.2-2.2-.7-3.6-2-1.7-1.5-2.7-3.3-3-4.3-.3-1 .1-1.7.5-2.1Z"/></svg>
+        Pedir orçamento
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-content wrap">
+        <div class="hero-copy">
+          <span class="eyebrow">Força e confiança na estrada</span>
+          <h1 class="display">Quando o peso<br>não pode <span>parar.</span></h1>
+          <p class="hero-description">Guincho, resgate e cuidado técnico para caminhões e veículos pesados. Conte com uma equipe preparada para manter sua operação em movimento.</p>
+          <div class="hero-actions">
+            <a class="button whatsapp-link" href="https://wa.me/5511945573377" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.8 8.4c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4 0 .7.5.8 1.2 1.5 2 2 .3.2.5.2.7 0l.7-.8c.2-.2.4-.3.7-.2l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.2-.8 1.7-.5.5-1.2.7-2 .5-1-.2-2.2-.7-3.6-2-1.7-1.5-2.7-3.3-3-4.3-.3-1 .1-1.7.5-2.1Z"/></svg>
+              Solicitar atendimento
+            </a>
+            <a class="button button--outline" href="#servicos">Conheça os serviços</a>
+          </div>
+          <div class="hero-note">Atendimento para caminhões e veículos pesados</div>
+        </div>
+        <div class="hero-index" aria-hidden="true">01 / LINHA PESADA</div>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label="Diferenciais">
+      <div class="proof-grid wrap">
+        <div class="proof-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.7 3.2 7.8 7.5 9.5 4.3-1.7 7.5-4.8 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>
+          <div><strong>Trabalho responsável</strong><span>Cuidado em cada etapa</span></div>
+        </div>
+        <div class="proof-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="9"/></svg>
+          <div><strong>Soluções completas</strong><span>Do resgate à manutenção</span></div>
+        </div>
+        <div class="proof-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 6-7"/><path d="M16 6h4v4"/></svg>
+          <div><strong>Olhar técnico</strong><span>Avaliação com critério</span></div>
+        </div>
+        <div class="proof-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.8 8.4c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7"/></svg>
+          <div><strong>Contato direto</strong><span>Orçamento pelo WhatsApp</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="servicos">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">O que fazemos</span>
+            <h2 class="display">Soluções para<br>quem move o Brasil.</h2>
+          </div>
+          <p class="section-intro">Serviços especializados para atender às necessidades de caminhões, frotas e veículos pesados — com atenção ao equipamento e à sua operação.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-number">01</span>
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 16h10l3-6h4l3 4v5h-2"/><path d="M3 16v3h3m4 0h5"/><circle cx="8" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M4 8h7l2 3H6"/></svg></span>
+            <h3>Guincho para caminhões</h3>
+            <p>Remoção e transporte de caminhões com estrutura adequada para linha pesada.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02</span>
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 18 15 7l2 2L6 20H4v-2Z"/><path d="m13 9 2-2 2 2-2 2M17 7l2-2 2 2-2 2M3 5h7M3 9h5"/></svg></span>
+            <h3>Resgate e remoção</h3>
+            <p>Suporte para veículos pesados imobilizados e avaliação da melhor forma de remoção.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03</span>
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.3"/><path d="M12 3.5v4M20.5 12h-4M12 20.5v-4M3.5 12h4"/></svg></span>
+            <h3>Reparação de discos</h3>
+            <p>Reparação de discos de caminhões com inspeção e atenção às condições de uso.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">04</span>
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></svg></span>
+            <h3>Manutenção de discos</h3>
+            <p>Manutenção de discos e componentes para contribuir com o desempenho do conjunto.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">05</span>
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.7 3.2 7.8 7.5 9.5 4.3-1.7 7.5-4.8 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg></span>
+            <h3>Manutenção preventiva</h3>
+            <p>Cuidados preventivos e orientação para ajudar a reduzir imprevistos na estrada.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">06</span>
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 11l2 2 4-4"/></svg></span>
+            <h3>Diagnóstico técnico</h3>
+            <p>Avaliação do veículo e dos componentes para indicar o serviço mais adequado.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="empresa">
+      <div class="about-grid">
+        <div class="about-visual">
+          <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1100&q=80" alt="Equipamentos e espaço de uma oficina mecânica">
+          <span class="photo-caption">Estrutura preparada para linha pesada</span>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">Sobre a empresa</span>
+          <h2 class="display">Experiência que<br>se sente na estrada.</h2>
+          <p>A <strong>NOME DA EMPRESA</strong> atua com guincho, manutenção e reparação para caminhões e veículos pesados. Nosso compromisso é oferecer atendimento responsável, serviço bem executado e comunicação transparente em cada etapa.</p>
+          <ul class="about-points">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Equipe dedicada ao segmento de transporte pesado</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Avaliação cuidadosa antes de cada serviço</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Compromisso com qualidade e segurança</li>
+          </ul>
+          <a class="button whatsapp-link" href="https://wa.me/5511945573377" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.8 8.4c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7"/></svg>
+            Converse com a equipe
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" id="processo">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Atendimento simples</span>
+            <h2 class="display">Do primeiro contato<br>à solução.</h2>
+          </div>
+          <p class="section-intro">Conte o que aconteceu ou o serviço que precisa. Nossa equipe conversa com você para entender o caso e orientar os próximos passos.</p>
+        </div>
+        <div class="process-grid">
+          <article class="process-step">
+            <span class="step-number">ETAPA 01</span>
+            <h3>Chame no WhatsApp</h3>
+            <p>Informe o tipo de veículo e conte brevemente como podemos ajudar.</p>
+          </article>
+          <article class="process-step">
+            <span class="step-number">ETAPA 02</span>
+            <h3>Receba uma avaliação</h3>
+            <p>Alinhamos as informações necessárias para entender o serviço e as condições.</p>
+          </article>
+          <article class="process-step">
+            <span class="step-number">ETAPA 03</span>
+            <h3>Combine o atendimento</h3>
+            <p>Com as informações em mãos, nossa equipe orienta sobre disponibilidade e orçamento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contato">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <span class="eyebrow">Fale com a gente</span>
+          <h2 class="display">Seu caminhão<br>precisa de apoio?</h2>
+          <p>Solicite um orçamento ou conte com nossa equipe para avaliar o atendimento que você precisa.</p>
+          <div class="contact-detail">
+            <span class="contact-detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.8 8.4c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7"/></svg></span>
+            <div><small>WhatsApp oficial</small><strong>+55 11 94557-3377</strong></div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div><small>Endereço</small><strong>INSIRA O ENDEREÇO DA EMPRESA</strong></div>
+          </div>
+        </div>
+        <form class="quote-form" id="quote-form">
+          <h3 class="form-heading">Peça seu orçamento</h3>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Seu nome</label>
+              <input id="name" name="name" autocomplete="name" placeholder="Como podemos chamar você?" required>
+            </div>
+            <div class="field">
+              <label for="phone">Seu telefone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="service">Serviço de interesse</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>Selecione um serviço</option>
+              <option>Guincho para caminhão</option>
+              <option>Resgate ou remoção</option>
+              <option>Reparação de discos</option>
+              <option>Manutenção de discos ou componentes</option>
+              <option>Manutenção preventiva</option>
+              <option>Diagnóstico / avaliação técnica</option>
+              <option>Outro serviço para veículo pesado</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="details">Conte um pouco mais <span style="font-weight:400">(opcional)</span></label>
+            <textarea id="details" name="details" placeholder="Modelo do veículo, local ou detalhes do serviço..."></textarea>
+          </div>
+          <button class="button" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.8 8.4c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7"/></svg>
+            Enviar pelo WhatsApp
+          </button>
+          <p class="form-privacy">Ao continuar, seus dados serão enviados pelo WhatsApp para atendimento.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#inicio" aria-label="Voltar ao início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M3 21h14l4-8h5l4 5v7h-3"/><path d="M3 21v4h4m4 0h8M3 11h13l2 4H8l-3 3"/><circle cx="10" cy="25" r="2.5"/><circle cx="24" cy="25" r="2.5"/></svg>
+        </span>
+        <span class="brand-copy"><span class="brand-name">NOME DA EMPRESA</span><span class="brand-tag">GUINCHO · LINHA PESADA</span></span>
+      </a>
+      <span class="footer-copy">© <span id="year"></span> NOME DA EMPRESA. Todos os direitos reservados.</span>
+      <div class="footer-links"><a href="#servicos">Serviços</a><a href="#empresa">A empresa</a><a href="#contato">Contato</a></div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float whatsapp-link" href="https://wa.me/5511945573377" target="_blank" rel="noopener noreferrer" aria-label="Solicitar orçamento pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.8 8.4c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4 0 .7.5.8 1.2 1.5 2 2 .3.2.5.2.7 0l.7-.8c.2-.2.4-.3.7-.2l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.2-.8 1.7-.5.5-1.2.7-2 .5-1-.2-2.2-.7-3.6-2-1.7-1.5-2.7-3.3-3-4.3-.3-1 .1-1.7.5-2.1Z"/></svg>
+  </a>
+
+  <script>
+    (function () {
+      var whatsappMessage = "Olá! Gostaria de solicitar um orçamento para os serviços de guincho, manutenção ou reparação de discos de caminhões.";
+      var whatsappUrl = "https://wa.me/5511945573377?text=" + encodeURIComponent(whatsappMessage);
+
+      document.querySelectorAll(".whatsapp-link").forEach(function (link) {
+        link.href = whatsappUrl;
+      });
+
+      var menuButton = document.querySelector(".nav-toggle");
+      var menu = document.getElementById("nav-links");
+      menuButton.addEventListener("click", function () {
+        var isOpen = menu.classList.toggle("is-open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+      });
+      menu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          menu.classList.remove("is-open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "Abrir menu");
+        });
+      });
+
+      document.getElementById("quote-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!event.currentTarget.reportValidity()) return;
+
+        var form = new FormData(event.currentTarget);
+        var message = whatsappMessage +
+          "\n\nNome: " + form.get("name") +
+          "\nTelefone: " + form.get("phone") +
+          "\nServiço: " + form.get("service");
+        var details = String(form.get("details") || "").trim();
+        if (details) message += "\nDetalhes: " + details;
+        window.open("https://wa.me/5511945573377?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+      });
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+    }());
+  </script>
+</body>
+</html>
